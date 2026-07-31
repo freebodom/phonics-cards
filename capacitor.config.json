@@ -1,0 +1,8 @@
+{
+  "appId": "com.phonics.cards",
+  "appName": "自然拼读",
+  "webDir": "dist",
+  "android": {
+    "allowMixedContent": true
+  }
+}

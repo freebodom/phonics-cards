@@ -372,3 +372,45 @@ body {
     grid-template-columns: repeat(3, 1fr);
   }
 }
+
+/* 检查更新按钮 */
+.update-area {
+  margin-top: auto;
+  padding-top: 8px;
+  border-top: 1px solid #eee;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.update-btn {
+  border: none;
+  background: #e8f4fd;
+  color: #1a73e8;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  cursor: pointer;
+  width: 100%;
+  transition: background 0.2s;
+}
+
+.update-btn:active {
+  background: #d0e8f9;
+}
+
+.update-btn:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.update-msg {
+  font-size: 0.65rem;
+  color: #666;
+}
+
+.update-ver {
+  font-size: 0.6rem;
+  color: #aaa;
+}

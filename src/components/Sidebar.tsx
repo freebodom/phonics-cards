@@ -1,3 +1,5 @@
+import UpdateButton from './UpdateButton'
+
 export type ViewId = 'letters' | 'syllabus' | 'combos' | 'syllables'
 
 interface Props {
@@ -24,6 +26,7 @@ export default function Sidebar({ activeView, onViewChange }: Props) {
           {item.label}
         </button>
       ))}
+      <UpdateButton />
     </nav>
   )
 }

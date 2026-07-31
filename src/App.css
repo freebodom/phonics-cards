@@ -1,0 +1,374 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  background: #f5f7fa;
+  color: #333;
+  line-height: 1.6;
+}
+
+.app {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* 顶部区域：栏目(左) + 视频(右) */
+.top-bar {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+}
+
+/* 分类导航（竖排） */
+.sidebar-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  background: white;
+  border-radius: 10px;
+  padding: 6px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  width: 110px;
+  flex-shrink: 0;
+}
+
+.sidebar-btn {
+  border: none;
+  background: transparent;
+  padding: 10px 12px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #555;
+  transition: all 0.15s ease;
+  text-align: center;
+  flex: 1;
+}
+
+.sidebar-btn:hover {
+  background: #f0f4f8;
+  color: #2c3e50;
+}
+
+.sidebar-btn.active {
+  background: #3498db;
+  color: white;
+  font-weight: 600;
+}
+
+/* 子分类导航（竖排） */
+.sub-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  background: white;
+  border-radius: 10px;
+  padding: 4px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  width: 130px;
+  height: 340px;
+  flex-shrink: 0;
+  overflow-y: auto;
+}
+
+.sub-btn {
+  border: none;
+  background: transparent;
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  cursor: pointer;
+  color: #666;
+  transition: all 0.15s ease;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.sub-nav.compact {
+  gap: 2px;
+  padding: 4px;
+}
+
+.sub-nav.compact .sub-btn {
+  padding: 4px 8px;
+  font-size: 0.7rem;
+}
+
+.sub-btn:hover {
+  background: rgba(231, 76, 60, 0.1);
+  color: #e74c3c;
+}
+
+.sub-btn.active {
+  background: #e74c3c;
+  color: white;
+}
+
+.app-main {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.video-panel {
+  background: white;
+  border-radius: 12px;
+  padding: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+  flex: 1;
+}
+
+.video-phoneme {
+  text-align: center;
+  font-size: 1.3rem;
+  font-weight: bold;
+  color: #e74c3c;
+  margin-bottom: 8px;
+}
+
+.video-element {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  object-fit: contain;
+  border-radius: 8px;
+  background: #000;
+  display: block;
+}
+
+.video-placeholder {
+  text-align: center;
+  padding: 24px 12px;
+  color: #95a5a6;
+}
+
+.video-placeholder span {
+  font-size: 3rem;
+  display: block;
+  margin-bottom: 12px;
+}
+
+.video-placeholder p {
+  font-size: 0.9rem;
+  line-height: 1.8;
+}
+
+/* 字母区域 */
+.letters-section h2 {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #3498db;
+}
+
+.letters-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 12px;
+}
+
+/* 字母卡片 */
+.letter-card {
+  background: white;
+  border-radius: 12px;
+  padding: 16px 8px;
+  text-align: center;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.letter-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
+}
+
+.letter-card .clickable {
+  cursor: pointer;
+  border-radius: 4px;
+  transition: background 0.15s ease;
+}
+
+.letter-card .clickable:hover {
+  background: rgba(52, 152, 219, 0.15);
+}
+
+.letter-card .clickable:active {
+  background: rgba(52, 152, 219, 0.3);
+}
+
+.letter-card .letter {
+  font-size: 2rem;
+  font-weight: bold;
+  margin-bottom: 4px;
+  padding: 2px 8px;
+  display: inline-block;
+}
+
+.letter-card .sound {
+  font-size: 0.9rem;
+  color: #7f8c8d;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.letter-card .sound .clickable {
+  padding: 2px 6px;
+}
+
+.letter-card .example-words {
+  display: flex;
+  justify-content: center;
+  gap: 6px;
+}
+
+.letter-card .example-word {
+  font-size: 0.85rem;
+  color: #3498db;
+  padding: 2px 6px;
+}
+
+/* 规则区域 */
+.rules-container {
+  display: flex;
+  flex-direction: column;
+  gap: 36px;
+}
+
+.rule-section {
+  background: white;
+  border-radius: 16px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+}
+
+.section-title {
+  font-size: 1.3rem;
+  color: #2c3e50;
+  margin-bottom: 16px;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e74c3c;
+}
+
+.rule-cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* 规则卡片 */
+.rule-card {
+  background: #f8f9fa;
+  border-radius: 10px;
+  padding: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: 1px solid #e9ecef;
+  display: flex;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.rule-card:hover {
+  background: #e74c3c;
+  color: white;
+  border-color: #e74c3c;
+}
+
+.rule-square {
+  width: 72px;
+  aspect-ratio: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 8px;
+  flex-shrink: 0;
+}
+
+.rule-card:hover .rule-square {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.rule-pattern {
+  font-size: 1.8rem;
+  font-weight: 600;
+}
+
+.rule-sound {
+  font-size: 1.8rem;
+  color: #7f8c8d;
+}
+
+.rule-card:hover .rule-sound {
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.rule-examples {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 4px;
+}
+
+.rule-examples .example-word {
+  font-size: 0.8rem;
+  background: white;
+  padding: 2px 8px;
+  border-radius: 4px;
+  color: #3498db;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.rule-examples .example-word:hover {
+  background: #3498db;
+  color: white;
+}
+
+.rule-card:hover .rule-examples .example-word {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+}
+
+.rule-card:hover .rule-examples .example-word:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .letters-grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .rule-cards {
+    flex-direction: column;
+  }
+
+  .rule-card {
+    min-width: auto;
+  }
+
+  .sidebar-nav {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  .letters-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}

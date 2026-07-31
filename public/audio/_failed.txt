@@ -1,0 +1,15 @@
+biggest
+books
+boxes
+buses
+cats
+dishes
+dogs
+fastest
+jumped
+pens
+played
+smallest
+tallest
+walked
+watches

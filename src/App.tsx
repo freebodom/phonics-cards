@@ -4,6 +4,7 @@ import type { ViewId } from './components/Sidebar'
 import LetterCard from './components/LetterCard'
 import RuleSection from './components/RuleSection'
 import VideoPlayer from './components/VideoPlayer'
+import PhonicsAnalyzer from './components/PhonicsAnalyzer'
 import { letters, ruleSections } from './data/phonicsData'
 import { letterComboSections, syllableSections } from './data/classificationData'
 import { hasVideo } from './data/videoMap'
@@ -12,6 +13,7 @@ import './App.css'
 
 function App() {
   const [activePhoneme, setActivePhoneme] = useState<string | null>(null)
+  const [playKey, setPlayKey] = useState(0)
   const [activeView, setActiveView] = useState<ViewId>('letters')
   const [activeSection, setActiveSection] = useState<number | null>(null)
 
@@ -23,6 +25,7 @@ function App() {
   const handlePhonemeClick = (phoneme: string) => {
     if (hasVideo(phoneme)) {
       setActivePhoneme(phoneme)
+      setPlayKey(k => k + 1)
     } else {
       speakWord(phonemeToSpeech(phoneme))
     }
@@ -52,6 +55,10 @@ function App() {
           </div>
         </section>
       )
+    }
+
+    if (activeView === 'analyzer') {
+      return <PhonicsAnalyzer />
     }
 
     const visible = activeSection !== null ? [sections[activeSection]] : sections
@@ -89,7 +96,7 @@ function App() {
             </>
           )}
         </nav>
-        <VideoPlayer phoneme={activePhoneme} />
+        <VideoPlayer phoneme={activePhoneme} playKey={playKey} />
       </div>
       <main className="app-main">
         {renderContent()}

@@ -81,8 +81,8 @@ export const ruleSections: RuleSection[] = [
     rules: [
       { ruleName: 'sh', pattern: 'sh', sound: '/ʃ/', examples: ['ship', 'fish', 'shop', 'sheep'] },
       { ruleName: 'ch', pattern: 'ch', sound: '/tʃ/', examples: ['chip', 'cheese', 'chair', 'church'] },
-      { ruleName: 'th (voiced)', pattern: 'th', sound: '/ð/', examples: ['this', 'that', 'the', 'mother'] },
       { ruleName: 'th (voiceless)', pattern: 'th', sound: '/θ/', examples: ['think', 'three', 'thumb', 'bath'] },
+      { ruleName: 'th (voiced)', pattern: 'th', sound: '/ð/', examples: ['this', 'that', 'the', 'mother'] },
       { ruleName: 'wh', pattern: 'wh', sound: '/w/', examples: ['white', 'whale', 'wheel', 'when'] },
       { ruleName: 'ph', pattern: 'ph', sound: '/f/', examples: ['phone', 'photo', 'elephant', 'dolphin'] },
       { ruleName: 'ck', pattern: 'ck', sound: '/k/', examples: ['duck', 'clock', 'sock', 'truck'] },
@@ -213,6 +213,8 @@ export const ruleSections: RuleSection[] = [
       { ruleName: '-sion', pattern: 'sion', sound: '/ʒən/', examples: ['vision', 'television', 'decision', 'occasion'] },
       { ruleName: 's = /ʒ/', pattern: 'si/su', sound: '/ʒ/', examples: ['vision', 'measure', 'pleasure', 'usual'] },
       { ruleName: '-le', pattern: '-le', sound: '/əl/', examples: ['table', 'apple', 'little', 'candle'] },
+      { ruleName: 'Hard G', pattern: 'g', sound: '/ɡ/', examples: ['go', 'get', 'girl', 'game'] },
+      { ruleName: 'Y as consonant', pattern: 'y (start)', sound: '/j/', examples: ['yes', 'yellow', 'yoga', 'yard'] },
       { ruleName: '-igh', pattern: 'igh', sound: '/aɪ/', examples: ['high', 'light', 'night', 'right'] },
       { ruleName: '-old', pattern: 'old', sound: '/oʊld/', examples: ['old', 'cold', 'gold', 'hold'] },
       { ruleName: '-ost', pattern: 'ost', sound: '/oʊst/', examples: ['most', 'post', 'host', 'ghost'] },

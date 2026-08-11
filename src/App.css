@@ -414,3 +414,240 @@ body {
   font-size: 0.6rem;
   color: #aaa;
 }
+
+/* 拼读分析 */
+.analyzer-section h2 {
+  font-size: 1.5rem;
+  color: #2c3e50;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #3498db;
+}
+
+.analyzer-desc {
+  color: #666;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+.analyzer-input-area {
+  background: white;
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  margin-bottom: 20px;
+}
+
+.analyzer-textarea {
+  width: 100%;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  padding: 10px 12px;
+  font-size: 1rem;
+  resize: vertical;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.15s;
+}
+
+.analyzer-textarea:focus {
+  border-color: #3498db;
+}
+
+.analyzer-actions {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+}
+
+.analyzer-btn {
+  border: 1px solid #ddd;
+  background: white;
+  padding: 7px 18px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.analyzer-btn:hover {
+  background: #f0f4f8;
+}
+
+.analyzer-btn.primary {
+  background: #3498db;
+  color: white;
+  border-color: #3498db;
+}
+
+.analyzer-btn.primary:hover {
+  background: #2980b9;
+}
+
+.analyzer-results {
+  background: white;
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.analyzer-results-header {
+  font-size: 0.85rem;
+  color: #888;
+  margin-bottom: 14px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid #eee;
+}
+
+.word-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px solid #f5f5f5;
+  flex-wrap: wrap;
+}
+
+.word-row:last-child {
+  border-bottom: none;
+}
+
+.word-row.irregular {
+  opacity: 0.45;
+}
+
+.word-label {
+  font-weight: 600;
+  font-size: 1.05rem;
+  color: #2c3e50;
+  min-width: 90px;
+}
+
+/* 拼读分析 - 句子连续显示 */
+.vowel-mark {
+  font-family: 'Times New Roman', Georgia, serif;
+}
+
+.sentence-flow {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  padding: 16px;
+  line-height: 1;
+}
+
+.sentence-word {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.word-segments {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 0;
+}
+
+/* 音节组 */
+.syllable-group {
+  display: inline-flex;
+  align-items: flex-start;
+}
+
+.syllable-sep {
+  font-size: 1.2rem;
+  color: #3498db;
+  padding: 0 6px;
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.syllable-block {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.syllable-letters {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: #2c3e50;
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+/* 规则组 - 符合拼读规则的组合 */
+.rule-group {
+  display: inline-block;
+  padding: 0 2px;
+  margin: 0 1px;
+}
+
+/* 特殊拼读规则（如 Magic E、元音组合等）下方有下划线 */
+.rule-group.special-rule {
+  text-decoration: underline;
+  text-decoration-color: #3498db;
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 3px;
+  text-decoration-skip-ink: none;  /* 确保下划线覆盖完整文本，包括有下伸部的字母如 g, y, p */
+}
+
+.syllable-letters .silent-letter {
+  color: #bbb;
+}
+
+.syllable-ipa {
+  font-size: 0.7rem;
+  color: #e74c3c;
+  margin-top: 3px;
+  font-family: 'Times New Roman', Georgia, serif;
+  white-space: nowrap;
+}
+
+.word-irregular-inline {
+  font-size: 1.1rem;
+  color: #e74c3c;
+  font-style: italic;
+  border-bottom: 2px dashed #e74c3c;
+  padding-bottom: 2px;
+}
+
+/* 打印样式 */
+@media print {
+  .no-print,
+  .top-bar,
+  .analyzer-input-area,
+  .analyzer-actions {
+    display: none !important;
+  }
+
+  body {
+    background: white;
+  }
+
+  .app {
+    padding: 0;
+  }
+
+  .analyzer-section h2 {
+    font-size: 1.3rem;
+    border-bottom-color: #333;
+  }
+
+  .analyzer-results {
+    box-shadow: none;
+    padding: 0;
+  }
+
+  .rule-group {
+    border-bottom-color: #666;
+  }
+
+  .syllable-ipa {
+    color: #c0392b;
+  }
+
+  .word-irregular-inline {
+    border-bottom-color: #999;
+    color: #999;
+  }
+}

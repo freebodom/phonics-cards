@@ -2,9 +2,10 @@ import { getVideoPath } from '../data/videoMap'
 
 interface Props {
   phoneme: string | null
+  playKey?: number
 }
 
-export default function VideoPlayer({ phoneme }: Props) {
+export default function VideoPlayer({ phoneme, playKey = 0 }: Props) {
   const videoPath = phoneme ? getVideoPath(phoneme) : null
 
   return (
@@ -13,7 +14,7 @@ export default function VideoPlayer({ phoneme }: Props) {
           <>
             <div className="video-phoneme">{phoneme}</div>
             <video
-              key={phoneme}
+              key={`${phoneme}-${playKey}`}
               className="video-element"
               src={videoPath}
               controls
